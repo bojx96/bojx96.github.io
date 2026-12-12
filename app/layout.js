@@ -4,6 +4,7 @@ import Nav from "../components/Nav";
 export const metadata = {
   title: "Brandon Ong - Software QA Engineer",
   description: "My education and career journey to Software QA Engineer at Garena.",
+  icons: { icon: "/icons/bellie_icon.png" },
 };
 
 const THEME_INIT_SCRIPT = `
