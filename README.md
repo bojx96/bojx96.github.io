@@ -1,5 +1,7 @@
 # bojx96.github.io
 
+A GitHub Pages site where I share what I’ve done and we share our adventures.
+
 ## Preview the static site
 
 Build the site and serve the exported files with Python 3.
