@@ -1,0 +1,26 @@
+{
+  "/cafes/grey-area.jpg": {
+    "x": 39,
+    "y": 66,
+    "zoom": 1,
+    "ratio": 0.75
+  },
+  "/cafes/salim_1.jpg": {
+    "x": 50,
+    "y": 53,
+    "zoom": 0.65,
+    "ratio": 0.75
+  },
+  "/cafes/salim_2.jpg": {
+    "x": 50,
+    "y": 48,
+    "zoom": 1.05,
+    "ratio": 0.75
+  },
+  "/cafes/salim_3.jpg": {
+    "x": 50,
+    "y": 57,
+    "zoom": 0.5,
+    "ratio": 0.75
+  }
+}

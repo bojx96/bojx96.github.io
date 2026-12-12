@@ -1,0 +1,103 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.menuButton {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.links a:hover {
+  color: var(--fg);
+}
+
+.links a:global(.button),
+.links a:global(.button):hover {
+  color: var(--accent-contrast);
+}
+
+@media (max-width: 767px) {
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    display: none;
+  }
+
+  .linksOpen {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) and (scripting: none) {
+  .nav {
+    position: static;
+  }
+
+  .inner {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .links {
+    position: static;
+    flex: 0 0 100%;
+    flex-flow: row wrap;
+    display: flex;
+    gap: 8px 16px;
+    padding: 0;
+    border: 0;
+  }
+
+  .menuButton,
+  .links button {
+    display: none;
+  }
+}

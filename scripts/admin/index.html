@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image positions</title>
+<style>
+  body { font: 15px system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 22px; }
+  .item { display: flex; gap: 24px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid #ddd; }
+  .frame { position: relative; background: #e0dbd0; width: min(100%, var(--preview-width, 300px)); height: 160px; container-type: size; overflow: hidden; outline: 1px solid #aaa; border-radius: 6px; cursor: grab; touch-action: none; flex: none; }
+  .frame:active { cursor: grabbing; }
+  .frame img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+  .controls { flex: 1; min-width: 220px; }
+  label { display: grid; grid-template-columns: 40px 1fr 48px; align-items: center; gap: 8px; margin: 6px 0; }
+  button { padding: 6px 14px; margin-right: 8px; }
+  .status { margin-top: 8px; color: #666; min-height: 1.2em; }
+  .hint { color: #666; }
+</style>
+</head>
+<body>
+<h1>Image positions</h1>
+<p class="hint">Drag the image or use the sliders to adjust the crop. Check both preview widths before saving.</p>
+<label for="preview-width" style="display: inline-block">Preview width</label>
+<select id="preview-width">
+  <option value="300">Narrow (300 px)</option>
+  <option value="450">Wide (450 px)</option>
+</select>
+<div id="list"></div>
+<button id="save" disabled>Save all</button><span class="status" id="status" role="status"></span>
+<script>
+const list = document.getElementById("list");
+const status = document.getElementById("status");
+const save = document.getElementById("save");
+const positions = {};
+let version;
+
+document.getElementById("preview-width").addEventListener("change", (event) => {
+  list.style.setProperty("--preview-width", `${event.target.value}px`);
+});
+
+const clamp = (n) => Math.min(100, Math.max(0, n));
+
+function render(images, saved) {
+  for (const { src, label } of images) {
+    positions[src] = { x: 50, y: 50, zoom: 1, ...saved[src] };
+    const pos = positions[src];
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <div class="frame"><img src="/img${src}" alt="${label}"></div>
+      <div class="controls">
+        <strong></strong>
+        <label>X <input type="range" min="0" max="100" data-axis="x"><output></output></label>
+        <label>Y <input type="range" min="0" max="100" data-axis="y"><output></output></label>
+        <label>Zoom <input type="range" min="0.3" max="3" step="0.05" data-axis="zoom"><output></output></label>
+        <button type="button" class="reset">Reset</button>
+      </div>`;
+    item.querySelector("strong").textContent = label;
+    const frame = item.querySelector(".frame");
+    const img = item.querySelector("img");
+    const sliders = item.querySelectorAll("input");
+    const outs = item.querySelectorAll("output");
+
+    const apply = () => {
+      if (pos.zoom === 1 || !pos.ratio) {
+        img.style.cssText = `object-position: ${pos.x}% ${pos.y}%`;
+      } else {
+        // Same sizing rule as lib/imagePosition.js.
+        img.style.cssText = `
+          --w: calc(${pos.zoom} * max(100cqw, ${pos.ratio} * 100cqh));
+          position: absolute;
+          width: var(--w);
+          height: calc(var(--w) / ${pos.ratio});
+          left: calc(${pos.x / 100} * (100cqw - var(--w)));
+          top: calc(${pos.y / 100} * (100cqh - var(--w) / ${pos.ratio}));
+        `;
+      }
+      sliders[0].value = pos.x; sliders[1].value = pos.y; sliders[2].value = pos.zoom;
+      outs[0].textContent = `${Math.round(pos.x)}%`; outs[1].textContent = `${Math.round(pos.y)}%`;
+      outs[2].textContent = `${pos.zoom.toFixed(2)}x`;
+    };
+    img.addEventListener("load", () => { pos.ratio = img.naturalWidth / img.naturalHeight; apply(); });
+    sliders.forEach((s) => s.addEventListener("input", () => { pos[s.dataset.axis] = Number(s.value); apply(); }));
+    item.querySelector(".reset").addEventListener("click", () => { pos.x = 50; pos.y = 50; pos.zoom = 1; apply(); });
+
+    // Drag: image follows the pointer. Position moves the image by (frame - image) / 100 px per %.
+    frame.addEventListener("pointerdown", (e) => {
+      frame.setPointerCapture(e.pointerId);
+      const start = { px: e.clientX, py: e.clientY, x: pos.x, y: pos.y };
+      const w = pos.zoom * Math.max(frame.clientWidth, pos.ratio * frame.clientHeight);
+      const slopeX = (frame.clientWidth - w) / 100;
+      const slopeY = (frame.clientHeight - w / pos.ratio) / 100;
+      const move = (ev) => {
+        if (list.inert) return;
+        if (Math.abs(slopeX) > 0.005) pos.x = clamp(start.x + (ev.clientX - start.px) / slopeX);
+        if (Math.abs(slopeY) > 0.005) pos.y = clamp(start.y + (ev.clientY - start.py) / slopeY);
+        apply();
+      };
+      const up = () => { frame.removeEventListener("pointermove", move); frame.removeEventListener("pointerup", up); };
+      frame.addEventListener("pointermove", move);
+      frame.addEventListener("pointerup", up);
+    });
+    apply();
+    list.append(item);
+  }
+}
+
+save.addEventListener("click", async () => {
+  save.disabled = true;
+  list.inert = true;
+  status.textContent = "Saving...";
+  try {
+    const res = await fetch("/api/positions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin": "1", "If-Match": version },
+      body: JSON.stringify(positions),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      if (res.status === 412) version = null;
+      status.textContent = `Save failed. ${result.error}`;
+      return;
+    }
+    version = result.version;
+    status.textContent = "Saved to data/image-positions.json";
+  } catch {
+    status.textContent = "Could not confirm the save. Try again.";
+  } finally {
+    list.inert = false;
+    save.disabled = !version;
+  }
+});
+
+fetch("/api/state", { cache: "no-store" })
+  .then((res) => {
+    if (!res.ok) throw new Error("Could not load image positions");
+    return res.json();
+  })
+  .then((state) => {
+    render(state.images, state.positions);
+    version = state.version;
+    save.disabled = false;
+  })
+  .catch(() => {
+    status.textContent = "Could not load image positions. Reload to try again.";
+  });
+</script>
+</body>
+</html>

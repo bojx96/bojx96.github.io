@@ -1,0 +1,81 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tag {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  border-radius: var(--radius);
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.tagRecommended {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tagSkip {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.neighborhood {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.rating {
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.ordered {
+  font-size: 0.9rem;
+}
+
+.review {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.mapsLink {
+  margin-top: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.mapsLink:hover {
+  color: var(--fg);
+}
