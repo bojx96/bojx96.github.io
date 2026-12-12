@@ -52,38 +52,38 @@ export default function Timeline() {
           const hasProjects = projects.length > 0;
           const hasDetails = hasProjects || Boolean(entry.description);
           return (
-            <div
-              key={entry.title + entry.date}
-              className={`${styles.entry} ${hasDetails ? styles.hasDetails : ""}`}
-              tabIndex={hasDetails ? 0 : undefined}
-            >
+            <div key={entry.title + entry.date} className={styles.entry}>
               <span className={styles.dot} />
-              <div className={styles.content}>
-                <span className={styles.entryType}>{entry.type}</span>
-                <div className={styles.entryHeader}>
-                  <span className={styles.entryTitle}>{entry.title}</span>
-                  <span className={styles.entryOrg}>{entry.org}</span>
-                  <span className={styles.entryDate}>{entry.date}</span>
-                </div>
-                {hasProjects && (
-                  <ul className={styles.projects}>
-                    {projects.map((project) => (
-                      <li key={project.slug}>
-                        <Link href={`/projects/${project.slug}/`} className={styles.projectLink}>
-                          <span className={styles.projectName}>{project.name}</span>
-                          {": "}
-                          {project.summary}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {entry.description && (
-                  <div className={styles.details}>
-                    <p className={styles.description}>{entry.description}</p>
-                  </div>
-                )}
+              <span className={styles.entryType}>{entry.type}</span>
+              <div className={styles.entryHeader}>
+                <span className={styles.entryTitle}>{entry.title}</span>
+                <span className={styles.entryOrg}>{entry.org}</span>
+                <span className={styles.entryDate}>{entry.date}</span>
               </div>
+              {hasDetails && (
+                <details className={styles.details}>
+                  <summary className={styles.summary}>
+                    <span className={styles.showDetails}>Show details</span>
+                    <span className={styles.hideDetails}>Hide details</span>
+                  </summary>
+                  {hasProjects && (
+                    <ul className={styles.projects}>
+                      {projects.map((project) => (
+                        <li key={project.slug}>
+                          <Link href={`/projects/${project.slug}/`} className={styles.projectLink}>
+                            <span className={styles.projectName}>{project.name}</span>
+                            {": "}
+                            {project.summary}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {entry.description && (
+                    <p className={styles.description}>{entry.description}</p>
+                  )}
+                </details>
+              )}
             </div>
           );
         })}

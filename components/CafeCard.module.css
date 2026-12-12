@@ -10,6 +10,7 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 6px;
 }
 
@@ -70,7 +71,9 @@
 }
 
 .mapsLink {
-  margin-top: 10px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 10px;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.85rem;

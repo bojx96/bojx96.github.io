@@ -24,6 +24,7 @@ export default function Projects() {
                 </span>
               ))}
             </div>
+            <p className={styles.cardAction}>View project →</p>
           </Link>
         ))}
       </div>

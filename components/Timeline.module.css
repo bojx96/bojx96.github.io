@@ -27,41 +27,43 @@
 
 .entry {
   position: relative;
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
   padding-top: 24px;
 }
 
-.hasDetails {
+.details {
+  margin-top: auto;
+}
+
+.summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.content {
-  padding: 10px;
-  margin: -10px;
-  outline: 1px solid transparent;
-  border-radius: var(--radius);
-  transition: outline-color 0.15s ease, box-shadow 0.15s ease;
+.summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.hasDetails:hover .content,
-.hasDetails:focus-within .content {
-  outline-color: var(--border);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+.details[open] .showDetails,
+.details:not([open]) .hideDetails {
+  display: none;
 }
 
 .projects {
   list-style: disc;
-  margin: 0;
+  margin: 8px 0 0;
   padding-left: 18px;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  overflow-anchor: none;
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.5;
-  transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
 }
 
 .projects li + li {
@@ -71,6 +73,7 @@
 .projectName {
   color: var(--fg);
   font-weight: 600;
+  text-decoration: underline;
 }
 
 .projectLink {
@@ -78,36 +81,9 @@
   text-decoration: none;
 }
 
-.projectLink:hover,
-.projectLink:focus-visible {
-  text-decoration: underline;
-}
-
 .projectLink:hover .projectName,
 .projectLink:focus-visible .projectName {
   color: var(--accent);
-}
-
-.hasDetails:hover .projects,
-.hasDetails:focus-within .projects {
-  max-height: 500px;
-  opacity: 1;
-  margin-top: 8px;
-}
-
-.details {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  overflow-anchor: none;
-  transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
-}
-
-.hasDetails:hover .details,
-.hasDetails:focus-within .details {
-  max-height: 200px;
-  opacity: 1;
-  margin-top: 8px;
 }
 
 .dot {
@@ -148,7 +124,7 @@
 }
 
 .entryType {
-  display: inline-block;
+  align-self: flex-start;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -160,6 +136,7 @@
 }
 
 .description {
+  margin-top: 8px;
   color: var(--muted);
   font-size: 0.85rem;
   max-width: 32ch;
