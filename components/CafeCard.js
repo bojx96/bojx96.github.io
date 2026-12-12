@@ -7,7 +7,7 @@ const TAG_CLASS = {
   "Skip this": "tagSkip",
 };
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "Asia/Singapore" });
 
 export default function CafeCard({ cafe }) {
   const tagClass = styles[TAG_CLASS[cafe.tag]] || styles.tagDefault;

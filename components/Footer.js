@@ -1,5 +1,7 @@
 import styles from "./Footer.module.css";
 
+const yearFormatter = new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "Asia/Singapore" });
+
 export default function Footer() {
   return (
     <footer id="contact" className={`container ${styles.footer}`}>
@@ -18,7 +20,7 @@ export default function Footer() {
           GitHub
         </a>
       </div>
-      <p className={styles.copyright}>© {new Date().getFullYear()} Brandon Ong</p>
+      <p className={styles.copyright}>© {yearFormatter.format(new Date())} Brandon Ong</p>
     </footer>
   );
 }

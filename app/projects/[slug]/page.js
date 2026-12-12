@@ -4,6 +4,12 @@ import { notFound } from "next/navigation";
 import { getAllProjects, getProjectBySlug } from "../../../lib/projects";
 import styles from "./page.module.css";
 
+const updateDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Singapore",
+});
+
 export function generateStaticParams() {
   return getAllProjects().map((project) => ({ slug: project.slug }));
 }
@@ -49,6 +55,14 @@ export default async function ProjectDetail({ params }) {
         <div>
           <p className={styles.metaLabel}>Outcome</p>
           <p className={styles.metaValue}>{project.outcome}</p>
+          {project.lastUpdated && (
+            <p className={styles.lastUpdated}>
+              Last updated{" "}
+              <time dateTime={project.lastUpdated}>
+                {updateDateFormatter.format(new Date(project.lastUpdated))}
+              </time>
+            </p>
+          )}
         </div>
       </div>
 

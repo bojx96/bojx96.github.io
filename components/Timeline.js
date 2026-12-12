@@ -36,6 +36,7 @@ const ENTRIES = [
     org: "Garena",
     date: "Sept 2024 - Present",
     description: "Built tools to reduce the manual effort of writing and running backend API tests.",
+    projectSlugs: ["backend-api-test-pipeline"],
   },
 ];
 
