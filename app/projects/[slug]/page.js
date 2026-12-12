@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getAllProjects, getProjectBySlug } from "../../../lib/projects";
+import BackToHome from "./BackToHome";
 import styles from "./page.module.css";
 
 const updateDateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -31,9 +33,9 @@ export default async function ProjectDetail({ params }) {
 
   return (
     <main className={`container ${styles.detail}`}>
-      <Link href="/" className={styles.back}>
-        ← Back to home
-      </Link>
+      <Suspense fallback={<Link href="/#projects" className={styles.back}>← Back to home</Link>}>
+        <BackToHome />
+      </Suspense>
       <h1 className={styles.title}>{project.name}</h1>
       <p className={styles.summary}>{project.summary}</p>
 
