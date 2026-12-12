@@ -28,6 +28,10 @@
   line-height: 1.7;
 }
 
+.step {
+  display: block;
+}
+
 .role {
   color: var(--fg);
 }
@@ -37,6 +41,7 @@
 }
 
 .closing {
+  margin-top: 8px;
   color: var(--muted);
   font-style: italic;
 }
